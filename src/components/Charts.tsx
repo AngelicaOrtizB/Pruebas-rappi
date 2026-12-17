@@ -2,7 +2,7 @@
 
 import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
-const NARANJA = "#f97316";
+const NARANJA = "#FF4940";
 const fmt = (n: number) => new Intl.NumberFormat("es-CO", { maximumFractionDigits: 1, notation: Math.abs(n) >= 1e6 ? "compact" : "standard" }).format(n);
 
 type Punto = { nombre: string; valor: number };

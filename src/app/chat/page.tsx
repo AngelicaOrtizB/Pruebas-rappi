@@ -49,7 +49,7 @@ export default function Chat() {
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">Pregúntale a los datos de disponibilidad</h1>
         {msgs.length > 0 && (
-          <button onClick={() => setMsgs([])} className="text-sm text-orange-700 hover:underline">Nueva conversación</button>
+          <button onClick={() => setMsgs([])} className="text-sm text-[#E63E36] hover:underline">Nueva conversación</button>
         )}
       </div>
 
@@ -59,7 +59,7 @@ export default function Chat() {
             <p className="mb-4">Tiendas visibles en Rappi · 1–11 feb 2026 · hora Bogotá. Prueba con:</p>
             <div className="flex flex-wrap justify-center gap-2">
               {EJEMPLOS.map((e) => (
-                <button key={e} onClick={() => enviar(e)} className="rounded-full border border-orange-300 bg-orange-50 px-3 py-1.5 text-sm text-orange-800 hover:bg-orange-100">
+                <button key={e} onClick={() => enviar(e)} className="rounded-full border border-[#FFC9C6] bg-[#FFF3F2] px-3 py-1.5 text-sm text-[#C9302A] hover:bg-[#FFE3E1]">
                   {e}
                 </button>
               ))}
@@ -70,7 +70,7 @@ export default function Chat() {
           <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
             <div
               className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
-                m.role === "user" ? "bg-orange-500 text-white" : m.error ? "bg-red-50 text-red-700" : "bg-gray-100 text-gray-900"
+                m.role === "user" ? "bg-[#FF4940] text-white" : m.error ? "bg-red-50 text-red-700" : "bg-gray-100 text-gray-900"
               }`}
             >
               {m.content}
@@ -97,9 +97,9 @@ export default function Chat() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Escribe tu pregunta…"
-          className="flex-1 rounded-xl border border-orange-200 bg-white px-4 py-3 outline-none focus:border-orange-500"
+          className="flex-1 rounded-xl border border-stone-200 bg-white px-4 py-3 outline-none focus:border-[#FF4940]"
         />
-        <button disabled={cargando || !input.trim()} className="rounded-xl bg-orange-500 px-5 py-3 font-semibold text-white hover:bg-orange-600 disabled:opacity-50">
+        <button disabled={cargando || !input.trim()} className="rounded-xl bg-[#FF4940] px-5 py-3 font-semibold text-white hover:bg-[#E63E36] disabled:opacity-50">
           Enviar
         </button>
       </form>

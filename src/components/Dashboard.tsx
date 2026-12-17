@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Area, Bar, BarChart, CartesianGrid, Cell, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { Anomalia, Serie } from "@/lib/availability";
 
-const NARANJA = "#f97316";
+const NARANJA = "#FF4940";
 const GRIS = "#94a3b8";
 const DIAS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
 const nf = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0 });
@@ -13,7 +13,6 @@ const fmtM = (n: number) => (Math.abs(n) >= 1e6 ? `${(n / 1e6).toLocaleString("e
 const dow = (d: string) => new Date(d + "T12:00:00Z").getUTCDay();
 const etiquetaDia = (d: string) => `${DIAS[dow(d)]} ${+d.slice(8, 10)} feb`;
 const fechaHora = (t: string) => `${etiquetaDia(t.slice(0, 10))} ${t.slice(11, 16)}`;
-const cerrado = (hhmm: string) => hhmm >= "23:00" || hhmm < "06:30";
 const toMs = (t: string) => Date.parse(t + ":00-05:00");
 
 type Props = { serie: Serie; anomalias: Anomalia[]; puntos10s: number };
@@ -97,8 +96,8 @@ export default function Dashboard({ serie, anomalias, puntos10s }: Props) {
   }, [serie, anomalias, desde, hasta, hIni, hFin, tipoDia]);
 
   const horas = Array.from({ length: 24 }, (_, h) => h);
-  const sel = "rounded-lg border border-orange-200 bg-white px-2 py-1.5 text-sm";
-  const chip = (on: boolean) => `rounded-full px-3 py-1 text-sm ${on ? "bg-orange-500 text-white" : "bg-orange-100 text-orange-800 hover:bg-orange-200"}`;
+  const sel = "rounded-lg border border-stone-200 bg-white px-2 py-1.5 text-sm";
+  const chip = (on: boolean) => `rounded-full px-3 py-1 text-sm ${on ? "bg-[#FF4940] text-white" : "bg-stone-100 text-stone-700 hover:bg-[#FFE3E1]"}`;
 
   return (
     <main className="mx-auto w-full max-w-6xl px-6 py-8">
@@ -139,7 +138,7 @@ export default function Dashboard({ serie, anomalias, puntos10s }: Props) {
           <span className="mx-1 w-px bg-gray-200" />
           <button className={chip(hIni === 7 && hFin === 22)} onClick={() => { setHIni(7); setHFin(22); }}>Operativo 7–23 h</button>
           <button className={chip(hIni === 14 && hFin === 17)} onClick={() => { setHIni(14); setHFin(17); }}>Pico 14–18 h</button>
-          <button className="text-sm text-orange-700 hover:underline" onClick={() => { setDesde(dias[0]); setHasta(dias.at(-1)!); setHIni(0); setHFin(23); setTipoDia("todos"); }}>Restablecer</button>
+          <button className="text-sm text-[#E63E36] hover:underline" onClick={() => { setDesde(dias[0]); setHasta(dias.at(-1)!); setHIni(0); setHFin(23); setTipoDia("todos"); }}>Restablecer</button>
         </div>
       </section>
 
@@ -158,7 +157,7 @@ export default function Dashboard({ serie, anomalias, puntos10s }: Props) {
 
           {/* Serie temporal */}
           <div className="mt-6">
-          <Card titulo="Tiendas visibles en el tiempo" sub={`Promedio cada ${r.paso} min · banda = mínimo–máximo · líneas rojas = caídas anómalas`} alto="h-80">
+          <Card titulo="Tiendas visibles en el tiempo" sub={`Promedio cada ${r.paso} min · banda = mínimo–máximo · líneas punteadas grises = caídas anómalas`} alto="h-80">
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={r.linea} margin={{ left: 0, right: 10, top: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -169,7 +168,7 @@ export default function Dashboard({ serie, anomalias, puntos10s }: Props) {
                 <Line dataKey="avg" stroke={NARANJA} strokeWidth={1.6} dot={false} isAnimationActive={false} />
                 {r.anom.map((a) => {
                   const x = r.linea.find((p) => p.t >= a.peor_minuto.slice(0, 14) + String(Math.floor(+a.peor_minuto.slice(14, 16) / r.paso) * r.paso).padStart(2, "0"))?.t;
-                  return x ? <ReferenceLine key={a.inicio} x={x} stroke="#dc2626" strokeDasharray="3 3" /> : null;
+                  return x ? <ReferenceLine key={a.inicio} x={x} stroke="#374151" strokeDasharray="3 3" /> : null;
                 })}
               </ComposedChart>
             </ResponsiveContainer>
@@ -223,7 +222,7 @@ export default function Dashboard({ serie, anomalias, puntos10s }: Props) {
                         const a = r.heat.get(`${d} ${h}`);
                         const v = a ? a.s / a.n : null;
                         return (
-                          <td key={h} title={v === null ? "Sin datos" : `${etiquetaDia(d)} ${h}:00 · ${fmt(v)}`} className="h-6 w-7 border border-white" style={{ background: v === null ? "#f3f4f6" : `rgba(249,115,22,${0.08 + 0.92 * (v / r.heatMax)})` }} />
+                          <td key={h} title={v === null ? "Sin datos" : `${etiquetaDia(d)} ${h}:00 · ${fmt(v)}`} className="h-6 w-7 border border-white" style={{ background: v === null ? "#f3f4f6" : `rgba(255,73,64,${0.08 + 0.92 * (v / r.heatMax)})` }} />
                         );
                       })}
                     </tr>
@@ -240,7 +239,7 @@ export default function Dashboard({ serie, anomalias, puntos10s }: Props) {
             <div className="overflow-x-auto p-5">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-orange-200 text-gray-500">
+                  <tr className="border-b border-stone-200 text-gray-500">
                     <th className="px-3 py-2 font-medium">Fecha / hora</th>
                     <th className="px-3 py-2 text-right font-medium">Antes</th>
                     <th className="px-3 py-2 text-right font-medium">Después</th>
@@ -251,7 +250,7 @@ export default function Dashboard({ serie, anomalias, puntos10s }: Props) {
                 </thead>
                 <tbody>
                   {r.anom.map((a) => (
-                    <tr key={a.inicio} className="border-b border-gray-100 hover:bg-orange-50">
+                    <tr key={a.inicio} className="border-b border-gray-100 hover:bg-[#FFF3F2]">
                       <td className="whitespace-nowrap px-3 py-2">{fechaHora(a.inicio)}{a.fin !== a.inicio && `–${a.fin.slice(11, 16)}`}</td>
                       <td className="px-3 py-2 text-right">{fmt(a.antes)}</td>
                       <td className="px-3 py-2 text-right">{fmt(a.despues)}</td>
@@ -267,7 +266,7 @@ export default function Dashboard({ serie, anomalias, puntos10s }: Props) {
           </section>
 
           {/* Hallazgos */}
-          <section className="mt-6 rounded-2xl border-l-4 border-orange-500 bg-white p-5 text-sm shadow-sm">
+          <section className="mt-6 rounded-2xl border-l-4 border-[#FF4940] bg-white p-5 text-sm shadow-sm">
             <h2 className="mb-2 font-semibold text-gray-800">Hallazgos clave</h2>
             <ul className="list-disc space-y-1 pl-5 text-gray-700">
               <li>Ciclo diario claro: sube desde las 6 am, pico entre 14 y 18 h (~5,2 M tiendas) y cae a ~0 hacia las 00:06 por el cierre nocturno.</li>
@@ -284,7 +283,7 @@ export default function Dashboard({ serie, anomalias, puntos10s }: Props) {
 
 function Kpi({ label, valor, nota, alerta }: { label: string; valor: string; nota?: string; alerta?: boolean }) {
   return (
-    <div className={`rounded-2xl border-l-4 bg-white p-4 shadow-sm ${alerta ? "border-red-500" : "border-orange-500"}`}>
+    <div className={`rounded-2xl border-l-4 bg-white p-4 shadow-sm ${alerta ? "border-red-500" : "border-[#FF4940]"}`}>
       <p className="text-xs uppercase tracking-wide text-gray-500">{label}</p>
       <p className={`mt-1 text-2xl font-bold ${alerta ? "text-red-600" : "text-gray-900"}`}>{valor}</p>
       {nota && <p className="mt-0.5 text-xs text-gray-500">{nota}</p>}

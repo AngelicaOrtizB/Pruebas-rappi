@@ -38,7 +38,8 @@ export async function POST(req: Request) {
       const p = (x: (typeof d)[number]) => (x as unknown as { puntos: number }).puntos;
       return Math.round(d.reduce((a, x) => a + x.promedio * p(x), 0) / d.reduce((a, x) => a + p(x), 0));
     };
-    const calculos = `CÁLCULOS EXACTOS (úsalos tal cual):\n- Horas del día ordenadas de mayor a menor promedio: ${ranking}\n- Promedio días hábiles (lun–vie, sin el 11 feb parcial): ${grupo(false)}; promedio fin de semana (dom 1, sáb 7, dom 8): ${grupo(true)}`;
+    const dias = [...sum.promedio_por_dia].filter((x) => x.fecha !== "2026-02-11").sort((a, b) => a.promedio - b.promedio).map((x) => `${x.dia} ${x.fecha}=${x.promedio}`).join(", ");
+    const calculos = `CÁLCULOS EXACTOS (úsalos tal cual):\n- Días completos ordenados de MENOR a MAYOR promedio (el 11 feb se excluye por ser parcial; menciónalo aparte si aplica): ${dias}\n- Horas del día ordenadas de mayor a menor promedio: ${ranking}\n- Promedio días hábiles (lun–vie, sin el 11 feb parcial): ${grupo(false)}; promedio fin de semana (dom 1, sáb 7, dom 8): ${grupo(true)}`;
     const system = [
       CASO,
       REGLAS,
