@@ -61,24 +61,24 @@ export async function askAI({ system, prompt = "", messages, contexto, json }: A
 async function askGemini(system: string | undefined, historial: Mensaje[], json?: boolean): Promise<AskResult> {
   // Si un modelo está saturado (503/429) o tarda demasiado, prueba el siguiente.
   const principal = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
-  const modelos = [principal, principal, "gemini-flash-lite-latest", principal, "gemini-3.5-flash"];
+  const modelos = [principal, "gemini-flash-lite-latest", principal, "gemini-3.5-flash"];
   const sys =
     (system ?? "Eres un asistente útil.") +
     " Responde siempre en español, de forma clara y breve." +
     (json ? " Devuelve SOLO un objeto JSON válido, sin texto antes ni después y sin ```." : "");
   let ultimoError = "";
   for (const [intento, model] of modelos.entries()) {
-    if (intento) await new Promise((r) => setTimeout(r, 1200));
+    if (intento) await new Promise((r) => setTimeout(r, 300));
     try {
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: "POST",
-        signal: AbortSignal.timeout(20000),
+        signal: AbortSignal.timeout(15000),
         headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY! },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: sys }] },
           contents: historial.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
           generationConfig: {
-            temperature: 0.2,
+            temperature: 0,
             maxOutputTokens: 4000,
             ...(model.startsWith("gemini-2.5") ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
             ...(json ? { responseMimeType: "application/json" } : {}),

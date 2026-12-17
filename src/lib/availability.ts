@@ -42,6 +42,8 @@ export function getHourlyByDay() {
   return (hourlyByDay ??= JSON.parse(fs.readFileSync(path.join(DIR, "hourly_by_day.json"), "utf8")));
 }
 
+const miles = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
 // ── Contexto extra para el chat según fechas/horas mencionadas ─────────────
 const MESES: Record<string, number> = { ene: 1, enero: 1, feb: 2, febrero: 2, mar: 3, marzo: 3 };
 
@@ -83,9 +85,9 @@ export function contextoPregunta(q: string): string {
       for (let i = 0; i < s.t.length; i++) {
         if (!s.t[i].startsWith(f)) continue;
         const m = +s.t[i].slice(11, 13) * 60 + +s.t[i].slice(14, 16);
-        if (Math.abs(m - hora) <= ventana) filas.push(`${s.t[i].slice(11)},${s.avg[i]},${s.min[i]},${s.max[i]}`);
+        if (Math.abs(m - hora) <= ventana) filas.push(`${s.t[i].slice(11)} | ${miles(s.avg[i])} | ${miles(s.min[i])} | ${miles(s.max[i])}`);
       }
-      partes.push(`Detalle por minuto del ${f} (±${ventana} min alrededor de ${String(Math.floor(hora / 60)).padStart(2, "0")}:${String(hora % 60).padStart(2, "0")}). Columnas: hora,promedio,min,max\n${filas.slice(0, 300).join("\n") || "(sin datos en esa ventana)"}`);
+      partes.push(`Detalle por minuto del ${f} (±${ventana} min alrededor de ${String(Math.floor(hora / 60)).padStart(2, "0")}:${String(hora % 60).padStart(2, "0")}). Columnas: hora | promedio | min | max\n${filas.slice(0, 300).join("\n") || "(sin datos en esa ventana)"}`);
     } else {
       // Día completo en bloques de 15 min
       const b = new Map<string, { s: number; n: number; mi: number; ma: number }>();
@@ -96,7 +98,7 @@ export function contextoPregunta(q: string): string {
         a.s += s.avg[i] * s.samples[i]; a.n += s.samples[i]; a.mi = Math.min(a.mi, s.min[i]); a.ma = Math.max(a.ma, s.max[i]);
         b.set(k, a);
       }
-      partes.push(`Detalle del ${f} en bloques de 15 min. Columnas: inicio,promedio,min,max\n${[...b].map(([k, a]) => `${k},${Math.round(a.s / a.n)},${a.mi},${a.ma}`).join("\n")}`);
+      partes.push(`Detalle del ${f} en bloques de 15 min. Columnas: inicio | promedio | min | max\n${[...b].map(([k, a]) => `${k} | ${miles(Math.round(a.s / a.n))} | ${miles(a.mi)} | ${miles(a.ma)}`).join("\n")}`);
     }
   }
   return partes.join("\n\n");

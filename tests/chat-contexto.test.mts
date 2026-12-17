@@ -6,7 +6,7 @@ import { contextoPregunta } from "../src/lib/availability.ts";
 test("pregunta con fecha y hora → detalle minuto a minuto de esa ventana", () => {
   const c = contextoPregunta("¿Qué pasó el 9 de febrero a las 20:45?");
   assert.match(c, /Detalle por minuto del 2026-02-09/);
-  assert.match(c, /\n20:45,/);
+  assert.match(c, /\n20:45 \| /);
   assert.ok(c.split("\n").length <= 302, "máximo ~300 filas");
 });
 

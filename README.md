@@ -15,9 +15,9 @@ hora Bogotá) y genera `data/availability_1min.csv` (agregado por minuto) y `dat
 
 ## Pruebas
 ```bash
-npm test                                         # datos limpios + detección de fecha/hora del chat
-npm run test:smoke                               # dashboard + API del chat contra localhost
-npm run test:smoke -- https://pruebas-rappi.vercel.app   # mismo chequeo contra producción
+npm test                     # 11 pruebas: datos limpios + detección de fecha/hora del chat (node:test)
+npm run test:e2e             # 4 pruebas E2E con Playwright contra localhost:3000 (usa Google Chrome)
+BASE_URL=https://pruebas-rappi.vercel.app npm run test:e2e   # mismas E2E contra producción
 ```
 
 ## Stack
