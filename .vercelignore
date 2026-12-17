@@ -1,0 +1,9 @@
+.env*
+!.env.example
+node_modules
+.next
+data/raw
+data/disponibilidad.csv
+scripts/preparar_datos.py
+.github
+tsconfig.tsbuildinfo

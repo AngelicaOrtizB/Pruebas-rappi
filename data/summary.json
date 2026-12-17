@@ -1,0 +1,484 @@
+{
+  "metrica": "synthetic_monitoring_visible_stores (número de tiendas visibles en la app, muestreo cada 10 s)",
+  "zona_horaria": "America/Bogota (UTC-05:00)",
+  "rango": {
+    "desde": "2026-02-01T06:11:20",
+    "hasta": "2026-02-11T15:00:00"
+  },
+  "puntos_10s": 67141,
+  "minutos_con_datos": 11209,
+  "minutos_en_rango": 14930,
+  "cobertura_pct": 75.08,
+  "promedio": 3208767,
+  "maximo": {
+    "valor": 6198472,
+    "timestamp": "2026-02-06T16:01:10"
+  },
+  "minimo": {
+    "valor": 0,
+    "timestamp": "2026-02-03T06:11:20"
+  },
+  "minimo_horario_operativo": {
+    "valor": 10301,
+    "timestamp": "2026-02-10T06:31:00",
+    "nota": "excluye 23:00–06:30 (cierre nocturno normal)"
+  },
+  "promedio_por_dia": [
+    {
+      "fecha": "2026-02-01",
+      "dia": "domingo",
+      "promedio": 3022546,
+      "max": 5280107,
+      "min": 37,
+      "puntos": 6412
+    },
+    {
+      "fecha": "2026-02-02",
+      "dia": "lunes",
+      "promedio": 2620567,
+      "max": 4554582,
+      "min": 28,
+      "puntos": 6399
+    },
+    {
+      "fecha": "2026-02-03",
+      "dia": "martes",
+      "promedio": 3379388,
+      "max": 5708166,
+      "min": 0,
+      "puntos": 6413
+    },
+    {
+      "fecha": "2026-02-04",
+      "dia": "miércoles",
+      "promedio": 3524982,
+      "max": 5917626,
+      "min": 0,
+      "puntos": 6451
+    },
+    {
+      "fecha": "2026-02-05",
+      "dia": "jueves",
+      "promedio": 3663628,
+      "max": 6107574,
+      "min": 0,
+      "puntos": 6413
+    },
+    {
+      "fecha": "2026-02-06",
+      "dia": "viernes",
+      "promedio": 3722633,
+      "max": 6198472,
+      "min": 0,
+      "puntos": 6429
+    },
+    {
+      "fecha": "2026-02-07",
+      "dia": "sábado",
+      "promedio": 3480623,
+      "max": 5738300,
+      "min": 155,
+      "puntos": 6450
+    },
+    {
+      "fecha": "2026-02-08",
+      "dia": "domingo",
+      "promedio": 2741441,
+      "max": 4969210,
+      "min": 101,
+      "puntos": 6093
+    },
+    {
+      "fecha": "2026-02-09",
+      "dia": "lunes",
+      "promedio": 3067439,
+      "max": 5122526,
+      "min": 22,
+      "puntos": 6432
+    },
+    {
+      "fecha": "2026-02-10",
+      "dia": "martes",
+      "promedio": 3209286,
+      "max": 5767000,
+      "min": 0,
+      "puntos": 6436
+    },
+    {
+      "fecha": "2026-02-11",
+      "dia": "miércoles",
+      "promedio": 2462669,
+      "max": 5710374,
+      "min": 82,
+      "puntos": 3213
+    }
+  ],
+  "promedio_por_hora": [
+    {
+      "hora": 0,
+      "promedio": 656208,
+      "max": 1504845,
+      "min": 0
+    },
+    {
+      "hora": 6,
+      "promedio": 13241,
+      "max": 23971,
+      "min": 0
+    },
+    {
+      "hora": 7,
+      "promedio": 37815,
+      "max": 51986,
+      "min": 13765
+    },
+    {
+      "hora": 8,
+      "promedio": 371483,
+      "max": 554670,
+      "min": 39745
+    },
+    {
+      "hora": 9,
+      "promedio": 1234260,
+      "max": 1769292,
+      "min": 396432
+    },
+    {
+      "hora": 10,
+      "promedio": 2154596,
+      "max": 2767407,
+      "min": 1229277
+    },
+    {
+      "hora": 11,
+      "promedio": 2883113,
+      "max": 3496699,
+      "min": 1941205
+    },
+    {
+      "hora": 12,
+      "promedio": 3726390,
+      "max": 4382917,
+      "min": 2472258
+    },
+    {
+      "hora": 13,
+      "promedio": 4510963,
+      "max": 5100639,
+      "min": 3168410
+    },
+    {
+      "hora": 14,
+      "promedio": 5158840,
+      "max": 5895811,
+      "min": 3816338
+    },
+    {
+      "hora": 15,
+      "promedio": 5199630,
+      "max": 6192228,
+      "min": 1633913
+    },
+    {
+      "hora": 16,
+      "promedio": 5146310,
+      "max": 6198472,
+      "min": 1600223
+    },
+    {
+      "hora": 17,
+      "promedio": 5247763,
+      "max": 6124001,
+      "min": 3955820
+    },
+    {
+      "hora": 18,
+      "promedio": 4983317,
+      "max": 5866732,
+      "min": 2277694
+    },
+    {
+      "hora": 19,
+      "promedio": 4915166,
+      "max": 5685503,
+      "min": 3610433
+    },
+    {
+      "hora": 20,
+      "promedio": 4482142,
+      "max": 5539421,
+      "min": 3299959
+    },
+    {
+      "hora": 21,
+      "promedio": 3757024,
+      "max": 4864163,
+      "min": 2729131
+    },
+    {
+      "hora": 22,
+      "promedio": 2849578,
+      "max": 3929961,
+      "min": 1880015
+    },
+    {
+      "hora": 23,
+      "promedio": 1626171,
+      "max": 2844215,
+      "min": 843143
+    }
+  ],
+  "top_caidas_minuto": [
+    {
+      "timestamp": "2026-02-08T18:32",
+      "antes": 3724222,
+      "despues": 3064452,
+      "cambio": -659770,
+      "cambio_pct": -17.72
+    },
+    {
+      "timestamp": "2026-02-10T15:27",
+      "antes": 4130680,
+      "despues": 3572290,
+      "cambio": -558390,
+      "cambio_pct": -13.52
+    },
+    {
+      "timestamp": "2026-02-10T15:28",
+      "antes": 3572290,
+      "despues": 3058364,
+      "cambio": -513926,
+      "cambio_pct": -14.39
+    },
+    {
+      "timestamp": "2026-02-10T15:26",
+      "antes": 4625798,
+      "despues": 4130680,
+      "cambio": -495118,
+      "cambio_pct": -10.7
+    },
+    {
+      "timestamp": "2026-02-09T20:46",
+      "antes": 4481522,
+      "despues": 4009763,
+      "cambio": -471759,
+      "cambio_pct": -10.53
+    },
+    {
+      "timestamp": "2026-02-10T15:30",
+      "antes": 2639774,
+      "despues": 2211075,
+      "cambio": -428699,
+      "cambio_pct": -16.24
+    },
+    {
+      "timestamp": "2026-02-05T21:08",
+      "antes": 4381611,
+      "despues": 3960708,
+      "cambio": -420903,
+      "cambio_pct": -9.61
+    },
+    {
+      "timestamp": "2026-02-10T15:29",
+      "antes": 3058364,
+      "despues": 2639774,
+      "cambio": -418590,
+      "cambio_pct": -13.69
+    },
+    {
+      "timestamp": "2026-02-10T15:25",
+      "antes": 5034471,
+      "despues": 4625798,
+      "cambio": -408673,
+      "cambio_pct": -8.12
+    },
+    {
+      "timestamp": "2026-02-05T21:09",
+      "antes": 3960708,
+      "despues": 3554799,
+      "cambio": -405909,
+      "cambio_pct": -10.25
+    }
+  ],
+  "criterio_caida_anomala": "minuto con caída ≥ 5 % y ≥ 100.000 tiendas vs el minuto anterior, fuera de 23:00–06:30 (cierre normal); minutos a ≤ 3 min se agrupan en un evento",
+  "caidas_anomalas": [
+    {
+      "inicio": "2026-02-05T10:01",
+      "fin": "2026-02-05T10:02",
+      "antes": 1751500,
+      "despues": 1463694,
+      "peor_minuto": "2026-02-05T10:02",
+      "peor_pct": -11.21,
+      "cambio": -287806,
+      "cambio_pct": -16.43
+    },
+    {
+      "inicio": "2026-02-05T21:08",
+      "fin": "2026-02-05T21:11",
+      "antes": 4381611,
+      "despues": 3015123,
+      "peor_minuto": "2026-02-05T21:09",
+      "peor_pct": -10.25,
+      "cambio": -1366488,
+      "cambio_pct": -31.19
+    },
+    {
+      "inicio": "2026-02-08T18:29",
+      "fin": "2026-02-08T18:35",
+      "antes": 4215013,
+      "despues": 2404430,
+      "peor_minuto": "2026-02-08T18:32",
+      "peor_pct": -17.72,
+      "cambio": -1810583,
+      "cambio_pct": -42.96
+    },
+    {
+      "inicio": "2026-02-09T20:40",
+      "fin": "2026-02-09T20:40",
+      "antes": 3996081,
+      "despues": 3596535,
+      "peor_minuto": "2026-02-09T20:40",
+      "peor_pct": -10,
+      "cambio": -399546,
+      "cambio_pct": -10
+    },
+    {
+      "inicio": "2026-02-09T20:46",
+      "fin": "2026-02-09T20:46",
+      "antes": 4481522,
+      "despues": 4009763,
+      "peor_minuto": "2026-02-09T20:46",
+      "peor_pct": -10.53,
+      "cambio": -471759,
+      "cambio_pct": -10.53
+    },
+    {
+      "inicio": "2026-02-10T15:24",
+      "fin": "2026-02-10T15:32",
+      "antes": 5382320,
+      "despues": 1686386,
+      "peor_minuto": "2026-02-10T15:31",
+      "peor_pct": -17.56,
+      "cambio": -3695934,
+      "cambio_pct": -68.67
+    },
+    {
+      "inicio": "2026-02-10T15:59",
+      "fin": "2026-02-10T15:59",
+      "antes": 2269743,
+      "despues": 2064702,
+      "peor_minuto": "2026-02-10T15:59",
+      "peor_pct": -9.03,
+      "cambio": -205041,
+      "cambio_pct": -9.03
+    },
+    {
+      "inicio": "2026-02-10T16:13",
+      "fin": "2026-02-10T16:15",
+      "antes": 2378466,
+      "despues": 1818759,
+      "peor_minuto": "2026-02-10T16:14",
+      "peor_pct": -11.43,
+      "cambio": -559707,
+      "cambio_pct": -23.53
+    },
+    {
+      "inicio": "2026-02-10T16:34",
+      "fin": "2026-02-10T16:34",
+      "antes": 2515483,
+      "despues": 2311131,
+      "peor_minuto": "2026-02-10T16:34",
+      "peor_pct": -8.12,
+      "cambio": -204352,
+      "cambio_pct": -8.12
+    }
+  ],
+  "huecos_mayores_1min": [
+    {
+      "desde": "2026-02-02T00:06:20",
+      "hasta": "2026-02-02T06:11:20",
+      "segundos": 21900
+    },
+    {
+      "desde": "2026-02-02T23:00:00",
+      "hasta": "2026-02-02T23:08:50",
+      "segundos": 530
+    },
+    {
+      "desde": "2026-02-03T00:06:30",
+      "hasta": "2026-02-03T06:11:20",
+      "segundos": 21890
+    },
+    {
+      "desde": "2026-02-03T07:00:00",
+      "hasta": "2026-02-03T07:06:40",
+      "segundos": 400
+    },
+    {
+      "desde": "2026-02-04T00:06:20",
+      "hasta": "2026-02-04T06:11:20",
+      "segundos": 21900
+    },
+    {
+      "desde": "2026-02-05T00:00:00",
+      "hasta": "2026-02-05T06:11:20",
+      "segundos": 22280
+    },
+    {
+      "desde": "2026-02-06T00:06:30",
+      "hasta": "2026-02-06T06:11:20",
+      "segundos": 21890
+    },
+    {
+      "desde": "2026-02-06T08:00:00",
+      "hasta": "2026-02-06T08:04:00",
+      "segundos": 240
+    },
+    {
+      "desde": "2026-02-07T00:06:20",
+      "hasta": "2026-02-07T06:11:30",
+      "segundos": 21910
+    },
+    {
+      "desde": "2026-02-08T00:06:20",
+      "hasta": "2026-02-08T06:11:30",
+      "segundos": 21910
+    },
+    {
+      "desde": "2026-02-08T19:00:00",
+      "hasta": "2026-02-08T19:59:40",
+      "segundos": 3580
+    },
+    {
+      "desde": "2026-02-09T00:06:30",
+      "hasta": "2026-02-09T06:11:20",
+      "segundos": 21890
+    },
+    {
+      "desde": "2026-02-09T08:00:00",
+      "hasta": "2026-02-09T08:02:20",
+      "segundos": 140
+    },
+    {
+      "desde": "2026-02-09T19:00:00",
+      "hasta": "2026-02-09T19:01:20",
+      "segundos": 80
+    },
+    {
+      "desde": "2026-02-10T00:06:30",
+      "hasta": "2026-02-10T06:11:20",
+      "segundos": 21890
+    },
+    {
+      "desde": "2026-02-10T08:00:00",
+      "hasta": "2026-02-10T08:02:50",
+      "segundos": 170
+    },
+    {
+      "desde": "2026-02-11T00:06:30",
+      "hasta": "2026-02-11T06:11:20",
+      "segundos": 21890
+    }
+  ]
+}
